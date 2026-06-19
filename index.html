@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LagosBarcodes — Official GS1 Barcodes for Nigeria & Africa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .barcode-stripe {
+      background: repeating-linear-gradient(
+        90deg,
+        #1e3a8a 0px, #1e3a8a 3px,
+        #fff    3px, #fff    5px,
+        #1e3a8a 5px, #1e3a8a 9px,
+        #fff    9px, #fff    12px,
+        #1e3a8a 12px,#1e3a8a 14px,
+        #fff    14px,#fff    16px
+      );
+    }
+    .fade-in { animation: fadeIn .6s ease both; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+  </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+<!-- ───────────────────────── TOPBAR ───────────────────────── -->
+<div class="bg-brand-900 text-white text-sm py-2 px-4 flex flex-wrap justify-between items-center gap-2">
+  <span>📞 &nbsp;<a href="tel:+2348000000000" class="hover:underline">+234 800 000 0000</a> &nbsp;|&nbsp; ✉️ &nbsp;<a href="mailto:support@lagosbarcodes.com.ng" class="hover:underline">support@lagosbarcodes.com.ng</a></span>
+  <span class="flex gap-4">
+    <a href="login.html" class="hover:underline">Login</a>
+    <a href="register.html" class="bg-yellow-400 text-brand-900 font-semibold px-3 py-0.5 rounded hover:bg-yellow-300 transition">Register Free</a>
+  </span>
+</div>
+
+<!-- ───────────────────────── NAVBAR ───────────────────────── -->
+<header class="sticky top-0 z-50 bg-white shadow-md">
+  <nav class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 barcode-stripe rounded-sm"></div>
+      <div>
+        <div class="text-xl font-extrabold text-brand-800 leading-tight">LagosBarcodes</div>
+        <div class="text-[10px] text-gray-500 uppercase tracking-widest">Nigeria's Barcode Authority</div>
+      </div>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
+      <li><a href="#pricing" class="hover:text-brand-600 transition">Buy Now</a></li>
+      <li><a href="#how-it-works" class="hover:text-brand-600 transition">How It Works</a></li>
+      <li><a href="#faqs" class="hover:text-brand-600 transition">FAQs</a></li>
+      <li class="relative group">
+        <button class="hover:text-brand-600 transition flex items-center gap-1">Info ▾</button>
+        <div class="absolute top-full left-0 bg-white shadow-lg rounded-lg border border-gray-100 hidden group-hover:block w-44 z-50">
+          <a href="#about" class="block px-4 py-2 hover:bg-brand-50 text-sm">About Us</a>
+          <a href="#contact" class="block px-4 py-2 hover:bg-brand-50 text-sm">Contact</a>
+          <a href="#reviews" class="block px-4 py-2 hover:bg-brand-50 text-sm">Reviews</a>
+          <a href="#labels" class="block px-4 py-2 hover:bg-brand-50 text-sm">Printed Labels</a>
+        </div>
+      </li>
+      <li><a href="#blog" class="hover:text-brand-600 transition">Blog</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <a href="#pricing" class="hidden md:inline-flex bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 rounded-lg text-sm font-semibold transition shadow">
+      Get Barcodes →
+    </a>
+
+    <!-- Mobile menu btn -->
+    <button id="menuBtn" class="md:hidden p-2 rounded text-gray-600 hover:bg-gray-100">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile dropdown -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-4 pb-4">
+    <ul class="flex flex-col gap-3 text-sm font-medium text-gray-700 mt-3">
+      <li><a href="#pricing">Buy Now</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#faqs">FAQs</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="login.html" class="text-brand-600 font-semibold">Login / Register</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ───────────────────────── HERO ───────────────────────── -->
+<section class="relative bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 text-white overflow-hidden">
+  <div class="absolute inset-0 opacity-10 barcode-stripe"></div>
+  <div class="relative max-w-7xl mx-auto px-4 py-24 md:py-32 flex flex-col md:flex-row items-center gap-12">
+    <div class="flex-1 fade-in">
+      <span class="inline-block bg-yellow-400 text-brand-900 text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Nigeria's #1 Barcode Provider</span>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        Official GS1 Barcodes<br/>
+        <span class="text-yellow-400">Delivered Instantly</span>
+      </h1>
+      <p class="text-lg text-blue-100 mb-8 max-w-xl">
+        Get legitimate UPC & EAN barcodes for your products — trusted by thousands of Nigerian businesses. Sell on Jumia, Shoprite, Amazon and more.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#pricing" class="bg-yellow-400 hover:bg-yellow-300 text-brand-900 font-bold px-8 py-3 rounded-xl text-lg shadow-lg transition">
+          Buy Barcodes Now
+        </a>
+        <a href="#how-it-works" class="border border-white text-white hover:bg-white hover:text-brand-900 font-semibold px-8 py-3 rounded-xl text-lg transition">
+          How It Works
+        </a>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-6 text-sm text-blue-200">
+        <span>✅ Instant Email Delivery</span>
+        <span>✅ No Renewal Fees Ever</span>
+        <span>✅ JPG, PDF & EPS Formats</span>
+        <span>✅ Certificate of Authenticity</span>
+      </div>
+    </div>
+
+    <!-- Hero visual -->
+    <div class="flex-1 flex justify-center">
+      <div class="bg-white rounded-2xl shadow-2xl p-8 text-center w-72">
+        <div class="text-6xl mb-2">📊</div>
+        <div class="barcode-stripe h-20 rounded mb-3"></div>
+        <div class="text-brand-900 font-mono text-lg font-bold tracking-widest">1 23456 78901 2</div>
+        <div class="mt-3 text-xs text-gray-500 uppercase tracking-wider">UPC-A · EAN-13 Barcode</div>
+        <div class="mt-4 bg-green-50 border border-green-200 rounded-lg px-3 py-2 text-green-700 text-xs font-semibold">
+          ✓ GS1 Compliant · Globally Accepted
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── TRUST BADGES ───────────────────────── -->
+<section class="bg-gray-50 border-b">
+  <div class="max-w-7xl mx-auto px-4 py-8 flex flex-wrap justify-center gap-8 text-center">
+    <div class="flex items-center gap-2 text-gray-600">
+      <span class="text-2xl">🏆</span><div><div class="font-bold text-gray-800">115% Price Match</div><div class="text-xs">Beat any competitor's price</div></div>
+    </div>
+    <div class="flex items-center gap-2 text-gray-600">
+      <span class="text-2xl">⚡</span><div><div class="font-bold text-gray-800">Instant Delivery</div><div class="text-xs">Download in seconds</div></div>
+    </div>
+    <div class="flex items-center gap-2 text-gray-600">
+      <span class="text-2xl">🌍</span><div><div class="font-bold text-gray-800">Globally Accepted</div><div class="text-xs">Amazon, Jumia, Shoprite & more</div></div>
+    </div>
+    <div class="flex items-center gap-2 text-gray-600">
+      <span class="text-2xl">🔒</span><div><div class="font-bold text-gray-800">No Hidden Fees</div><div class="text-xs">No renewals, yours forever</div></div>
+    </div>
+    <div class="flex items-center gap-2 text-gray-600">
+      <span class="text-2xl">📜</span><div><div class="font-bold text-gray-800">Certificate of Authenticity</div><div class="text-xs">Included with every order</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── PRICING ───────────────────────── -->
+<section id="pricing" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-3">Simple, Transparent Pricing</h2>
+      <p class="text-gray-500 max-w-xl mx-auto">The more barcodes you buy, the lower the price per unit. All prices in Nigerian Naira (₦).</p>
+    </div>
+
+    <!-- Highlight card -->
+    <div class="bg-yellow-50 border-2 border-yellow-400 rounded-2xl p-6 mb-10 flex flex-wrap items-center justify-between gap-4 max-w-3xl mx-auto">
+      <div>
+        <div class="text-lg font-bold text-brand-900">🎉 First Barcode FREE!</div>
+        <div class="text-sm text-gray-600">Register and get your first barcode at no cost. No credit card required.</div>
+      </div>
+      <a href="register.html" class="bg-yellow-400 hover:bg-yellow-300 text-brand-900 font-bold px-6 py-2 rounded-lg transition">Claim Free Barcode</a>
+    </div>
+
+    <!-- Pricing table -->
+    <div class="overflow-x-auto rounded-2xl shadow-lg border border-gray-200">
+      <table class="w-full text-sm">
+        <thead class="bg-brand-800 text-white">
+          <tr>
+            <th class="px-6 py-4 text-left font-semibold">Quantity</th>
+            <th class="px-6 py-4 text-left font-semibold">Price Per Barcode</th>
+            <th class="px-6 py-4 text-left font-semibold">Total Price</th>
+            <th class="px-6 py-4 text-left font-semibold">Savings</th>
+            <th class="px-6 py-4 text-center font-semibold">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <!-- Rows generated with alternating backgrounds -->
+          <tr class="hover:bg-brand-50 transition bg-white">
+            <td class="px-6 py-3 font-semibold">1</td>
+            <td class="px-6 py-3">₦7,500</td>
+            <td class="px-6 py-3 font-semibold">₦7,500</td>
+            <td class="px-6 py-3 text-gray-400">—</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-gray-50">
+            <td class="px-6 py-3 font-semibold">5</td>
+            <td class="px-6 py-3">₦3,000</td>
+            <td class="px-6 py-3 font-semibold">₦15,000</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 60%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-white">
+            <td class="px-6 py-3 font-semibold">10</td>
+            <td class="px-6 py-3">₦2,250</td>
+            <td class="px-6 py-3 font-semibold">₦22,500</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 70%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-gray-50">
+            <td class="px-6 py-3 font-semibold">25</td>
+            <td class="px-6 py-3">₦1,500</td>
+            <td class="px-6 py-3 font-semibold">₦37,500</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 80%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-white">
+            <td class="px-6 py-3 font-semibold">50</td>
+            <td class="px-6 py-3">₦1,050</td>
+            <td class="px-6 py-3 font-semibold">₦52,500</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 86%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-gray-50">
+            <td class="px-6 py-3 font-semibold">100</td>
+            <td class="px-6 py-3">₦675</td>
+            <td class="px-6 py-3 font-semibold">₦67,500</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 91%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-white">
+            <td class="px-6 py-3 font-semibold">200</td>
+            <td class="px-6 py-3">₦525</td>
+            <td class="px-6 py-3 font-semibold">₦105,000</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 93%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-gray-50">
+            <td class="px-6 py-3 font-semibold">500</td>
+            <td class="px-6 py-3">₦375</td>
+            <td class="px-6 py-3 font-semibold">₦187,500</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 95%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-yellow-50 transition bg-yellow-50 border-2 border-yellow-400">
+            <td class="px-6 py-3 font-bold text-brand-800">1,000 ⭐ Popular</td>
+            <td class="px-6 py-3 font-bold text-brand-700">₦210</td>
+            <td class="px-6 py-3 font-bold text-brand-700">₦210,000</td>
+            <td class="px-6 py-3 text-green-600 font-bold">Save 97%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-yellow-400 hover:bg-yellow-300 text-brand-900 px-4 py-1.5 rounded-lg text-xs font-bold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-white">
+            <td class="px-6 py-3 font-semibold">5,000</td>
+            <td class="px-6 py-3">₦148</td>
+            <td class="px-6 py-3 font-semibold">₦742,500</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 98%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-gray-50">
+            <td class="px-6 py-3 font-semibold">10,000</td>
+            <td class="px-6 py-3">₦89</td>
+            <td class="px-6 py-3 font-semibold">₦892,500</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 99%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+          <tr class="hover:bg-brand-50 transition bg-white">
+            <td class="px-6 py-3 font-semibold">100,000</td>
+            <td class="px-6 py-3">₦15</td>
+            <td class="px-6 py-3 font-semibold">₦1,500,000</td>
+            <td class="px-6 py-3 text-green-600 font-medium">Save 99.8%</td>
+            <td class="px-6 py-3 text-center"><a href="register.html" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-1.5 rounded-lg text-xs font-semibold transition">Buy</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-center text-xs text-gray-400 mt-4">Need a custom quantity? <a href="#contact" class="text-brand-600 underline">Contact us</a> for a quote.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── WHAT YOU GET ───────────────────────── -->
+<section class="py-20 bg-brand-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-3">What's Included in Every Order</h2>
+      <p class="text-gray-500">Everything you need to start selling — delivered to your email instantly.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition border border-gray-100">
+        <div class="text-4xl mb-3">🖼️</div>
+        <h3 class="font-bold text-brand-800 text-lg mb-2">Barcode Images</h3>
+        <p class="text-gray-500 text-sm">High-resolution barcode images in JPG, PDF, and EPS vector formats — ready for print or digital use.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition border border-gray-100">
+        <div class="text-4xl mb-3">📋</div>
+        <h3 class="font-bold text-brand-800 text-lg mb-2">UPC & EAN Numbers</h3>
+        <p class="text-gray-500 text-sm">Both UPC-A (for US/Canada) and EAN-13 (international) formats included — sell anywhere in the world.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition border border-gray-100">
+        <div class="text-4xl mb-3">📊</div>
+        <h3 class="font-bold text-brand-800 text-lg mb-2">Excel Spreadsheet</h3>
+        <p class="text-gray-500 text-sm">All barcode numbers delivered in an Excel and PDF spreadsheet for easy product management.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition border border-gray-100">
+        <div class="text-4xl mb-3">📜</div>
+        <h3 class="font-bold text-brand-800 text-lg mb-2">Certificate of Authenticity</h3>
+        <p class="text-gray-500 text-sm">Official certificate proving ownership and legitimacy of your barcode numbers.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition border border-gray-100">
+        <div class="text-4xl mb-3">♾️</div>
+        <h3 class="font-bold text-brand-800 text-lg mb-2">No Expiry, No Renewals</h3>
+        <p class="text-gray-500 text-sm">Your barcodes are yours forever. No annual fees, no membership charges — ever.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition border border-gray-100">
+        <div class="text-4xl mb-3">🏷️</div>
+        <h3 class="font-bold text-brand-800 text-lg mb-2">Printed Labels (Optional)</h3>
+        <p class="text-gray-500 text-sm">Need physical labels? Add printed barcode stickers to your order at checkout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── HOW IT WORKS ───────────────────────── -->
+<section id="how-it-works" class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-3">How It Works</h2>
+      <p class="text-gray-500">Get your barcodes in 3 simple steps</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-brand-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">1</div>
+        <h3 class="font-bold text-brand-800 text-xl mb-2">Select Your Quantity</h3>
+        <p class="text-gray-500 text-sm">Choose how many barcodes you need from our pricing table. The more you buy, the more you save.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-brand-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">2</div>
+        <h3 class="font-bold text-brand-800 text-xl mb-2">Complete Payment</h3>
+        <p class="text-gray-500 text-sm">Pay securely via bank transfer, card, or Paystack. Your order is processed immediately after confirmation.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-brand-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg">3</div>
+        <h3 class="font-bold text-brand-800 text-xl mb-2">Instant Download</h3>
+        <p class="text-gray-500 text-sm">Your barcodes are emailed instantly and available in your secure account dashboard to download anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── REVIEWS ───────────────────────── -->
+<section id="reviews" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-3">What Our Customers Say</h2>
+      <div class="flex justify-center gap-1 text-yellow-400 text-2xl">★★★★★</div>
+      <p class="text-gray-500 mt-2">Trusted by 2,000+ businesses across Nigeria</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow border border-gray-100">
+        <div class="flex gap-1 text-yellow-400 mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm mb-4">"I needed barcodes urgently for my products on Jumia. Paid and received everything in minutes. The certificate of authenticity was a bonus!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center font-bold text-brand-700">AO</div>
+          <div><div class="font-semibold text-gray-800 text-sm">Adunola O.</div><div class="text-xs text-gray-400">Lagos · Product Seller</div></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow border border-gray-100">
+        <div class="flex gap-1 text-yellow-400 mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm mb-4">"Best barcode service in Nigeria. The pricing is very affordable and the process is straightforward. Will definitely order more."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center font-bold text-brand-700">EK</div>
+          <div><div class="font-semibold text-gray-800 text-sm">Emeka K.</div><div class="text-xs text-gray-400">Abuja · Manufacturer</div></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow border border-gray-100">
+        <div class="flex gap-1 text-yellow-400 mb-3">★★★★★</div>
+        <p class="text-gray-600 text-sm mb-4">"I was skeptical at first but the team was very responsive. Got 100 barcodes for my skincare brand and Shoprite accepted them immediately."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center font-bold text-brand-700">FK</div>
+          <div><div class="font-semibold text-gray-800 text-sm">Fatima K.</div><div class="text-xs text-gray-400">Kano · Beauty Brand</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── FAQs ───────────────────────── -->
+<section id="faqs" class="py-20 bg-white">
+  <div class="max-w-3xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-3">Frequently Asked Questions</h2>
+    </div>
+    <div class="space-y-4" id="faqContainer">
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-brand-800 flex justify-between items-center hover:bg-brand-50 transition">
+          What is a UPC barcode? <span class="text-brand-500 text-xl">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-gray-600 text-sm">
+          A UPC (Universal Product Code) barcode is the standard barcode used on retail products. It contains a unique 12-digit number that identifies your product. Retailers and online marketplaces use it to track inventory and manage sales.
+        </div>
+      </div>
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-brand-800 flex justify-between items-center hover:bg-brand-50 transition">
+          What is the difference between UPC and EAN? <span class="text-brand-500 text-xl">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-gray-600 text-sm">
+          UPC-A is a 12-digit barcode used mainly in the US and Canada. EAN-13 is a 13-digit barcode used internationally (including Nigeria and Africa). We provide both formats with every order so you can sell anywhere.
+        </div>
+      </div>
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-brand-800 flex justify-between items-center hover:bg-brand-50 transition">
+          Will my barcodes expire or require renewal? <span class="text-brand-500 text-xl">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-gray-600 text-sm">
+          No. Your barcodes are yours for life. There are no annual fees, no renewal charges, and no membership costs. Once purchased, they belong to you permanently.
+        </div>
+      </div>
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-brand-800 flex justify-between items-center hover:bg-brand-50 transition">
+          How quickly will I receive my barcodes? <span class="text-brand-500 text-xl">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-gray-600 text-sm">
+          Immediately after payment confirmation. Your barcodes are emailed and available in your account dashboard within minutes. No waiting, no manual processing.
+        </div>
+      </div>
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-brand-800 flex justify-between items-center hover:bg-brand-50 transition">
+          Will Jumia, Shoprite or Amazon accept these barcodes? <span class="text-brand-500 text-xl">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-gray-600 text-sm">
+          Yes. Our barcodes are GS1-compliant and accepted by all major retailers and marketplaces including Jumia, Konga, Shoprite, SPAR, Amazon, eBay, and more.
+        </div>
+      </div>
+      <div class="border border-gray-200 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-brand-800 flex justify-between items-center hover:bg-brand-50 transition">
+          Can I assign the barcodes to any products? <span class="text-brand-500 text-xl">+</span>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 text-gray-600 text-sm">
+          Yes. You have full control over which barcode number to assign to which product. Each barcode is unique and can only be used for one product variant.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── ABOUT ───────────────────────── -->
+<section id="about" class="py-20 bg-brand-900 text-white">
+  <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+    <div class="flex-1">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-6">About LagosBarcodes</h2>
+      <p class="text-blue-200 mb-4">
+        LagosBarcodes is Lagos, Nigeria's leading barcode provider, offering legitimate GS1-compatible barcodes to businesses of all sizes. Whether you're a solo entrepreneur launching your first product or a manufacturer managing thousands of SKUs, we have you covered.
+      </p>
+      <p class="text-blue-200 mb-4">
+        Our mission is to make it simple and affordable for Nigerian businesses to access globally-accepted barcodes without the complexity and high costs typically associated with GS1 direct membership.
+      </p>
+      <div class="grid grid-cols-2 gap-4 mt-6 text-center">
+        <div class="bg-brand-800 rounded-xl p-4">
+          <div class="text-3xl font-extrabold text-yellow-400">2,000+</div>
+          <div class="text-blue-200 text-sm">Happy Customers</div>
+        </div>
+        <div class="bg-brand-800 rounded-xl p-4">
+          <div class="text-3xl font-extrabold text-yellow-400">500k+</div>
+          <div class="text-blue-200 text-sm">Barcodes Issued</div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-1 flex justify-center">
+      <div class="barcode-stripe h-48 w-48 rounded-2xl opacity-30"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── CONTACT ───────────────────────── -->
+<section id="contact" class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-3">Get In Touch</h2>
+      <p class="text-gray-500">We're based in Lagos and ready to help.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <!-- Contact form -->
+      <form class="space-y-4 bg-gray-50 rounded-2xl p-8 border border-gray-200">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <input type="text" placeholder="Your name" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+          <input type="email" placeholder="you@example.com" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+          <input type="tel" placeholder="+234 800 000 0000" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+          <textarea rows="4" placeholder="How can we help you?" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-lg transition">Send Message</button>
+      </form>
+
+      <!-- Contact info -->
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">📍</div>
+          <div>
+            <div class="font-semibold text-brand-800">Office Address</div>
+            <div class="text-gray-500 text-sm">Victoria Island, Lagos, Nigeria</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">📞</div>
+          <div>
+            <div class="font-semibold text-brand-800">Phone</div>
+            <div class="text-gray-500 text-sm">+234 800 000 0000</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">✉️</div>
+          <div>
+            <div class="font-semibold text-brand-800">Email</div>
+            <div class="text-gray-500 text-sm">support@lagosbarcodes.com.ng</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🕐</div>
+          <div>
+            <div class="font-semibold text-brand-800">Business Hours</div>
+            <div class="text-gray-500 text-sm">Mon – Fri: 8am – 6pm WAT<br/>Sat: 9am – 2pm WAT</div>
+          </div>
+        </div>
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+          <div class="font-semibold text-brand-800 mb-1">🏷️ 115% Price Match Guarantee</div>
+          <div class="text-sm text-gray-600">Found a lower price? Send us the link and we'll beat it by 15%.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── FOOTER ───────────────────────── -->
+<footer class="bg-brand-900 text-blue-200 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 barcode-stripe rounded-sm"></div>
+          <span class="text-white font-extrabold text-lg">LagosBarcodes</span>
+        </div>
+        <p class="text-sm">Nigeria's trusted source for GS1-compatible UPC & EAN barcodes. Serving businesses across Lagos and beyond.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Products</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#pricing" class="hover:text-white transition">UPC Barcodes</a></li>
+          <li><a href="#pricing" class="hover:text-white transition">EAN Barcodes</a></li>
+          <li><a href="#labels" class="hover:text-white transition">Printed Labels</a></li>
+          <li><a href="#pricing" class="hover:text-white transition">Bulk Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Company</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+          <li><a href="#reviews" class="hover:text-white transition">Reviews</a></li>
+          <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+          <li><a href="#blog" class="hover:text-white transition">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Account</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="login.html" class="hover:text-white transition">Login</a></li>
+          <li><a href="register.html" class="hover:text-white transition">Register</a></li>
+          <li><a href="customer-dashboard.html" class="hover:text-white transition">My Dashboard</a></li>
+          <li><a href="#faqs" class="hover:text-white transition">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-brand-800 pt-6 flex flex-wrap justify-between items-center gap-4 text-xs text-blue-300">
+      <span>© 2025 LagosBarcodes. All rights reserved. Lagos, Nigeria.</span>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-white">Privacy Policy</a>
+        <a href="#" class="hover:text-white">Terms of Service</a>
+        <a href="#" class="hover:text-white">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const icon = btn.querySelector('span');
+    answer.classList.toggle('hidden');
+    icon.textContent = answer.classList.contains('hidden') ? '+' : '−';
+  }
+</script>
+</body>
+</html>

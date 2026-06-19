@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — LagosBarcodes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#eff6ff',100:'#dbeafe',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .barcode-stripe { background: repeating-linear-gradient(90deg,#1e3a8a 0,#1e3a8a 3px,#fff 3px,#fff 5px,#1e3a8a 5px,#1e3a8a 9px,#fff 9px,#fff 12px,#1e3a8a 12px,#1e3a8a 14px,#fff 14px,#fff 16px); }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 flex items-center justify-center px-4 py-12">
+
+  <div class="w-full max-w-lg">
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center justify-center gap-3 mb-8">
+      <div class="w-10 h-10 barcode-stripe rounded-sm"></div>
+      <div class="text-white">
+        <div class="text-2xl font-extrabold leading-tight">LagosBarcodes</div>
+        <div class="text-[10px] text-blue-300 uppercase tracking-widest">Nigeria's Barcode Authority</div>
+      </div>
+    </a>
+
+    <!-- Free barcode banner -->
+    <div class="bg-yellow-400 text-brand-900 text-sm font-semibold text-center px-4 py-3 rounded-2xl mb-5 shadow">
+      🎉 Register now and get your <strong>first barcode FREE</strong> — no credit card needed!
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-3xl shadow-2xl p-8">
+      <h1 class="text-2xl font-extrabold text-brand-900 mb-1">Create your account</h1>
+      <p class="text-gray-500 text-sm mb-7">Join 2,000+ Nigerian businesses already using LagosBarcodes.</p>
+
+      <form action="customer-dashboard.html" method="get" class="space-y-4">
+        <!-- Name row -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">First Name</label>
+            <input type="text" required placeholder="Adunola"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Last Name</label>
+            <input type="text" required placeholder="Okonkwo"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Email Address</label>
+          <input type="email" required placeholder="you@example.com"
+            class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Phone Number</label>
+          <div class="flex">
+            <span class="inline-flex items-center px-3 border border-r-0 border-gray-300 rounded-l-xl bg-gray-50 text-gray-500 text-sm">🇳🇬 +234</span>
+            <input type="tel" required placeholder="801 234 5678"
+              class="flex-1 border border-gray-300 rounded-r-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Business Name <span class="text-gray-400 font-normal normal-case">(optional)</span></label>
+          <input type="text" placeholder="Your company / brand name"
+            class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">State</label>
+          <select class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition text-gray-700">
+            <option value="">Select your state...</option>
+            <option>Lagos</option>
+            <option>Abuja (FCT)</option>
+            <option>Kano</option>
+            <option>Rivers</option>
+            <option>Oyo</option>
+            <option>Anambra</option>
+            <option>Kaduna</option>
+            <option>Enugu</option>
+            <option>Delta</option>
+            <option>Ogun</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Password</label>
+          <div class="relative">
+            <input type="password" id="pwdInput" required placeholder="At least 8 characters"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition pr-12" />
+            <button type="button" onclick="togglePwd('pwdInput')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-lg">👁</button>
+          </div>
+          <!-- Strength bar -->
+          <div class="flex gap-1 mt-2">
+            <div id="s1" class="h-1.5 flex-1 rounded bg-gray-200 transition-colors"></div>
+            <div id="s2" class="h-1.5 flex-1 rounded bg-gray-200 transition-colors"></div>
+            <div id="s3" class="h-1.5 flex-1 rounded bg-gray-200 transition-colors"></div>
+            <div id="s4" class="h-1.5 flex-1 rounded bg-gray-200 transition-colors"></div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Confirm Password</label>
+          <div class="relative">
+            <input type="password" id="pwdConfirm" required placeholder="Repeat your password"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition pr-12" />
+            <button type="button" onclick="togglePwd('pwdConfirm')" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-lg">👁</button>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2 pt-1">
+          <input type="checkbox" required id="terms" class="rounded border-gray-300 text-brand-600 mt-0.5" />
+          <label for="terms" class="text-sm text-gray-600">
+            I agree to the <a href="#" class="text-brand-600 hover:underline">Terms of Service</a> and <a href="#" class="text-brand-600 hover:underline">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-brand-200 text-sm mt-2">
+          Create Account & Claim Free Barcode →
+        </button>
+      </form>
+
+      <div class="relative my-6">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-200"></div></div>
+        <div class="relative flex justify-center text-xs text-gray-400 bg-white px-3">or sign up with</div>
+      </div>
+
+      <button class="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-3 rounded-xl text-sm transition flex items-center justify-center gap-3">
+        <svg class="w-5 h-5" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Already have an account? <a href="login.html" class="text-brand-600 font-semibold hover:underline">Sign in</a>
+      </p>
+    </div>
+
+    <div class="text-center mt-6">
+      <a href="index.html" class="text-blue-200 text-sm hover:text-white transition">← Back to LagosBarcodes.com.ng</a>
+    </div>
+  </div>
+
+  <script>
+    function togglePwd(id) {
+      const i = document.getElementById(id);
+      i.type = i.type === 'password' ? 'text' : 'password';
+    }
+
+    // Password strength meter
+    document.getElementById('pwdInput').addEventListener('input', function() {
+      const v = this.value;
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const colors = ['', 'bg-red-400', 'bg-orange-400', 'bg-yellow-400', 'bg-green-500'];
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('s' + i);
+        el.className = 'h-1.5 flex-1 rounded transition-colors ' + (i <= score ? colors[score] : 'bg-gray-200');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — LagosBarcodes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .barcode-stripe { background: repeating-linear-gradient(90deg,#1e3a8a 0,#1e3a8a 3px,#fff 3px,#fff 5px,#1e3a8a 5px,#1e3a8a 9px,#fff 9px,#fff 12px,#1e3a8a 12px,#1e3a8a 14px,#fff 14px,#fff 16px); }
+    .nav-link { display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;font-size:.875rem;font-weight:500;color:#bfdbfe;transition:all .15s; }
+    .nav-link:hover { background:#1d4ed8;color:#fff; }
+    .nav-link.active { background:#2563eb;color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.4); }
+    .stat-card { background:#fff;border-radius:1rem;padding:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f1f5f9; }
+    .badge-green { background:#dcfce7;color:#15803d;padding:2px 10px;border-radius:9999px;font-size:.7rem;font-weight:600; }
+    .badge-yellow { background:#fef9c3;color:#854d0e;padding:2px 10px;border-radius:9999px;font-size:.7rem;font-weight:600; }
+    .badge-blue { background:#dbeafe;color:#1d4ed8;padding:2px 10px;border-radius:9999px;font-size:.7rem;font-weight:600; }
+    .badge-red { background:#fee2e2;color:#b91c1c;padding:2px 10px;border-radius:9999px;font-size:.7rem;font-weight:600; }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans">
+
+<div class="flex min-h-screen">
+
+  <!-- ═══════════ SIDEBAR ═══════════ -->
+  <aside class="w-64 bg-brand-900 text-white flex flex-col fixed inset-y-0 left-0 z-40">
+    <!-- Logo -->
+    <div class="px-5 py-6 border-b border-brand-800 flex items-center gap-3">
+      <div class="w-9 h-9 barcode-stripe rounded-sm flex-shrink-0"></div>
+      <div>
+        <div class="font-extrabold text-base leading-tight">LagosBarcodes</div>
+        <div class="text-[10px] text-yellow-300 uppercase tracking-widest font-bold">Admin Panel</div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 px-3 py-5 space-y-0.5 overflow-y-auto">
+      <p class="text-[10px] text-blue-400 uppercase tracking-widest px-4 mb-2">Dashboard</p>
+      <a href="#" onclick="showSection('dashboard')" class="nav-link active" id="nav-dashboard">
+        <span>📊</span> Overview
+      </a>
+
+      <p class="text-[10px] text-blue-400 uppercase tracking-widest px-4 mb-2 mt-4">Orders</p>
+      <a href="#" onclick="showSection('orders')" class="nav-link" id="nav-orders">
+        <span>📦</span> All Orders
+      </a>
+      <a href="#" onclick="showSection('pending')" class="nav-link" id="nav-pending">
+        <span>⏳</span> Pending
+        <span class="ml-auto bg-yellow-400 text-brand-900 text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+      </a>
+
+      <p class="text-[10px] text-blue-400 uppercase tracking-widest px-4 mb-2 mt-4">Barcodes</p>
+      <a href="#" onclick="showSection('barcode-pool')" class="nav-link" id="nav-barcode-pool">
+        <span>🔢</span> Barcode Pool
+      </a>
+      <a href="#" onclick="showSection('assign')" class="nav-link" id="nav-assign">
+        <span>🏷️</span> Assign Barcodes
+      </a>
+
+      <p class="text-[10px] text-blue-400 uppercase tracking-widest px-4 mb-2 mt-4">Users</p>
+      <a href="#" onclick="showSection('customers')" class="nav-link" id="nav-customers">
+        <span>👥</span> Customers
+      </a>
+
+      <p class="text-[10px] text-blue-400 uppercase tracking-widest px-4 mb-2 mt-4">Content</p>
+      <a href="#" onclick="showSection('pricing')" class="nav-link" id="nav-pricing">
+        <span>💰</span> Pricing
+      </a>
+      <a href="#" onclick="showSection('messages')" class="nav-link" id="nav-messages">
+        <span>💬</span> Messages
+        <span class="ml-auto bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">5</span>
+      </a>
+      <a href="#" onclick="showSection('settings')" class="nav-link" id="nav-settings">
+        <span>⚙️</span> Settings
+      </a>
+    </nav>
+
+    <!-- Admin user -->
+    <div class="px-4 py-4 border-t border-brand-800 flex items-center gap-3">
+      <div class="w-9 h-9 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-brand-900 text-sm">SA</div>
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-semibold truncate">Super Admin</div>
+        <div class="text-xs text-blue-300 truncate">admin@lagosbarcodes.ng</div>
+      </div>
+      <a href="index.html" title="Logout" class="text-blue-300 hover:text-white text-lg">⏏</a>
+    </div>
+  </aside>
+
+  <!-- ═══════════ MAIN ═══════════ -->
+  <main class="flex-1 ml-64">
+    <!-- Top bar -->
+    <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+      <div>
+        <h1 class="text-xl font-bold text-brand-900" id="pageTitle">Dashboard Overview</h1>
+        <p class="text-xs text-gray-400">LagosBarcodes Admin — Lagos, Nigeria</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-gray-400">Wed, 18 Jun 2025</span>
+        <button class="relative p-2 rounded-full hover:bg-gray-100">
+          <span class="text-xl">🔔</span>
+          <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+        </button>
+        <div class="w-9 h-9 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-brand-900 text-sm">SA</div>
+      </div>
+    </header>
+
+    <div class="p-6 space-y-6">
+
+      <!-- ══════ DASHBOARD OVERVIEW ══════ -->
+      <section id="section-dashboard" class="space-y-6">
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="stat-card">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-gray-500 uppercase tracking-wide">Total Revenue</span>
+              <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center text-lg">💰</div>
+            </div>
+            <div class="text-2xl font-extrabold text-brand-900">₦14.7M</div>
+            <div class="text-xs text-green-600 mt-1 font-medium">↑ 18% this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-gray-500 uppercase tracking-wide">Orders Today</span>
+              <div class="w-9 h-9 bg-green-100 rounded-xl flex items-center justify-center text-lg">📦</div>
+            </div>
+            <div class="text-2xl font-extrabold text-brand-900">23</div>
+            <div class="text-xs text-green-600 mt-1 font-medium">↑ 4 from yesterday</div>
+          </div>
+          <div class="stat-card">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-gray-500 uppercase tracking-wide">Total Customers</span>
+              <div class="w-9 h-9 bg-purple-100 rounded-xl flex items-center justify-center text-lg">👥</div>
+            </div>
+            <div class="text-2xl font-extrabold text-brand-900">2,418</div>
+            <div class="text-xs text-green-600 mt-1 font-medium">↑ 34 new this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-gray-500 uppercase tracking-wide">Barcodes Issued</span>
+              <div class="w-9 h-9 bg-yellow-100 rounded-xl flex items-center justify-center text-lg">📊</div>
+            </div>
+            <div class="text-2xl font-extrabold text-brand-900">519,320</div>
+            <div class="text-xs text-gray-400 mt-1">Across all orders</div>
+          </div>
+        </div>
+
+        <!-- Revenue + Alerts -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- Revenue chart placeholder -->
+          <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-brand-900">Revenue — Last 6 Months</h3>
+              <select class="border border-gray-200 rounded-lg px-2 py-1 text-xs text-gray-600">
+                <option>2025</option>
+                <option>2024</option>
+              </select>
+            </div>
+            <!-- Simple CSS bar chart -->
+            <div class="flex items-end gap-3 h-40">
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-600 rounded-t" style="height:60%"></div>
+                <div class="text-[10px] text-gray-500">Jan</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-600 rounded-t" style="height:75%"></div>
+                <div class="text-[10px] text-gray-500">Feb</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-600 rounded-t" style="height:55%"></div>
+                <div class="text-[10px] text-gray-500">Mar</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-500 rounded-t" style="height:85%"></div>
+                <div class="text-[10px] text-gray-500">Apr</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bg-brand-500 rounded-t" style="height:90%"></div>
+                <div class="text-[10px] text-gray-500">May</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full bg-yellow-400 rounded-t" style="height:100%"></div>
+                <div class="text-[10px] text-brand-700 font-bold">Jun</div>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-6 text-xs text-gray-500">
+              <span><span class="inline-block w-3 h-3 bg-brand-600 rounded mr-1"></span>Previous</span>
+              <span><span class="inline-block w-3 h-3 bg-yellow-400 rounded mr-1"></span>Current</span>
+            </div>
+          </div>
+
+          <!-- Alerts & actions -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-3">
+            <h3 class="font-bold text-brand-900 mb-2">Alerts</h3>
+            <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 flex gap-3">
+              <span class="text-xl">⏳</span>
+              <div>
+                <div class="text-sm font-semibold text-yellow-800">3 Pending Orders</div>
+                <div class="text-xs text-gray-500">Awaiting payment verification</div>
+                <button onclick="showSection('pending')" class="text-xs text-brand-600 mt-1 hover:underline">Review →</button>
+              </div>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-xl p-3 flex gap-3">
+              <span class="text-xl">💬</span>
+              <div>
+                <div class="text-sm font-semibold text-red-800">5 Unread Messages</div>
+                <div class="text-xs text-gray-500">Customer support tickets</div>
+                <button onclick="showSection('messages')" class="text-xs text-brand-600 mt-1 hover:underline">View →</button>
+              </div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex gap-3">
+              <span class="text-xl">🔢</span>
+              <div>
+                <div class="text-sm font-semibold text-blue-800">Pool: 980,680 left</div>
+                <div class="text-xs text-gray-500">Barcode numbers remaining</div>
+              </div>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-xl p-3 flex gap-3">
+              <span class="text-xl">👤</span>
+              <div>
+                <div class="text-sm font-semibold text-green-800">34 New Users</div>
+                <div class="text-xs text-gray-500">Registered this week</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent orders -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="px-6 py-4 border-b flex items-center justify-between">
+            <h3 class="font-bold text-brand-900">Recent Orders</h3>
+            <button onclick="showSection('orders')" class="text-brand-600 text-sm hover:underline">View All</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+                <tr>
+                  <th class="px-5 py-3 text-left">Order ID</th>
+                  <th class="px-5 py-3 text-left">Customer</th>
+                  <th class="px-5 py-3 text-left">Qty</th>
+                  <th class="px-5 py-3 text-left">Amount</th>
+                  <th class="px-5 py-3 text-left">Payment</th>
+                  <th class="px-5 py-3 text-left">Status</th>
+                  <th class="px-5 py-3 text-left">Date</th>
+                  <th class="px-5 py-3 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-50">
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00058</td>
+                  <td class="px-5 py-3">
+                    <div class="font-medium">Chidi Nwosu</div>
+                    <div class="text-xs text-gray-400">chidi@example.com</div>
+                  </td>
+                  <td class="px-5 py-3">1,000</td>
+                  <td class="px-5 py-3 font-semibold">₦210,000</td>
+                  <td class="px-5 py-3">Paystack</td>
+                  <td class="px-5 py-3"><span class="badge-yellow">Pending</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 18, 2025</td>
+                  <td class="px-5 py-3 text-center">
+                    <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-xs font-medium transition mr-1">Approve</button>
+                    <button class="bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1 rounded-lg text-xs font-medium transition">Reject</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00057</td>
+                  <td class="px-5 py-3">
+                    <div class="font-medium">Ngozi Eze</div>
+                    <div class="text-xs text-gray-400">ngozi@example.com</div>
+                  </td>
+                  <td class="px-5 py-3">50</td>
+                  <td class="px-5 py-3 font-semibold">₦52,500</td>
+                  <td class="px-5 py-3">Bank Transfer</td>
+                  <td class="px-5 py-3"><span class="badge-green">Completed</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 17, 2025</td>
+                  <td class="px-5 py-3 text-center"><button class="text-brand-600 hover:underline text-xs">View</button></td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00056</td>
+                  <td class="px-5 py-3">
+                    <div class="font-medium">Abiodun Salami</div>
+                    <div class="text-xs text-gray-400">abi@example.com</div>
+                  </td>
+                  <td class="px-5 py-3">10</td>
+                  <td class="px-5 py-3 font-semibold">₦22,500</td>
+                  <td class="px-5 py-3">Paystack</td>
+                  <td class="px-5 py-3"><span class="badge-green">Completed</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 17, 2025</td>
+                  <td class="px-5 py-3 text-center"><button class="text-brand-600 hover:underline text-xs">View</button></td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00055</td>
+                  <td class="px-5 py-3">
+                    <div class="font-medium">Halima Bello</div>
+                    <div class="text-xs text-gray-400">halima@example.com</div>
+                  </td>
+                  <td class="px-5 py-3">500</td>
+                  <td class="px-5 py-3 font-semibold">₦187,500</td>
+                  <td class="px-5 py-3">Bank Transfer</td>
+                  <td class="px-5 py-3"><span class="badge-blue">Processing</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 16, 2025</td>
+                  <td class="px-5 py-3 text-center">
+                    <button class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-xs font-medium transition mr-1">Approve</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ ALL ORDERS ══════ -->
+      <section id="section-orders" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="px-6 py-5 border-b flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-bold text-brand-900 text-lg">All Orders</h2>
+            <div class="flex gap-2 flex-wrap">
+              <input type="text" placeholder="Search customer / order ID..." class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 w-60" />
+              <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none">
+                <option>All Status</option>
+                <option>Completed</option>
+                <option>Pending</option>
+                <option>Processing</option>
+                <option>Rejected</option>
+              </select>
+              <button class="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-brand-700 transition">Export CSV</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+                <tr>
+                  <th class="px-5 py-3 text-left"><input type="checkbox" class="rounded" /></th>
+                  <th class="px-5 py-3 text-left">Order ID</th>
+                  <th class="px-5 py-3 text-left">Customer</th>
+                  <th class="px-5 py-3 text-left">Type</th>
+                  <th class="px-5 py-3 text-left">Qty</th>
+                  <th class="px-5 py-3 text-left">Amount</th>
+                  <th class="px-5 py-3 text-left">Method</th>
+                  <th class="px-5 py-3 text-left">Status</th>
+                  <th class="px-5 py-3 text-left">Date</th>
+                  <th class="px-5 py-3 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3"><input type="checkbox" class="rounded" /></td>
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00058</td>
+                  <td class="px-5 py-3"><div class="font-medium">Chidi Nwosu</div><div class="text-xs text-gray-400">Lagos</div></td>
+                  <td class="px-5 py-3">UPC + EAN</td>
+                  <td class="px-5 py-3">1,000</td>
+                  <td class="px-5 py-3 font-semibold">₦210,000</td>
+                  <td class="px-5 py-3">Paystack</td>
+                  <td class="px-5 py-3"><span class="badge-yellow">Pending</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 18</td>
+                  <td class="px-5 py-3 text-center flex gap-1 justify-center">
+                    <button class="bg-green-100 text-green-700 hover:bg-green-200 px-2 py-1 rounded text-xs font-medium">✓ Approve</button>
+                    <button class="bg-red-100 text-red-700 hover:bg-red-200 px-2 py-1 rounded text-xs font-medium">✗ Reject</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3"><input type="checkbox" class="rounded" /></td>
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00057</td>
+                  <td class="px-5 py-3"><div class="font-medium">Ngozi Eze</div><div class="text-xs text-gray-400">Enugu</div></td>
+                  <td class="px-5 py-3">UPC + EAN</td>
+                  <td class="px-5 py-3">50</td>
+                  <td class="px-5 py-3 font-semibold">₦52,500</td>
+                  <td class="px-5 py-3">Bank Transfer</td>
+                  <td class="px-5 py-3"><span class="badge-green">Completed</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 17</td>
+                  <td class="px-5 py-3 text-center"><button class="text-brand-600 text-xs hover:underline">View</button></td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3"><input type="checkbox" class="rounded" /></td>
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00056</td>
+                  <td class="px-5 py-3"><div class="font-medium">Abiodun Salami</div><div class="text-xs text-gray-400">Ibadan</div></td>
+                  <td class="px-5 py-3">UPC + EAN</td>
+                  <td class="px-5 py-3">10</td>
+                  <td class="px-5 py-3 font-semibold">₦22,500</td>
+                  <td class="px-5 py-3">Paystack</td>
+                  <td class="px-5 py-3"><span class="badge-green">Completed</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 17</td>
+                  <td class="px-5 py-3 text-center"><button class="text-brand-600 text-xs hover:underline">View</button></td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3"><input type="checkbox" class="rounded" /></td>
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00055</td>
+                  <td class="px-5 py-3"><div class="font-medium">Halima Bello</div><div class="text-xs text-gray-400">Kano</div></td>
+                  <td class="px-5 py-3">UPC + EAN</td>
+                  <td class="px-5 py-3">500</td>
+                  <td class="px-5 py-3 font-semibold">₦187,500</td>
+                  <td class="px-5 py-3">Bank Transfer</td>
+                  <td class="px-5 py-3"><span class="badge-blue">Processing</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 16</td>
+                  <td class="px-5 py-3 text-center">
+                    <button class="bg-green-100 text-green-700 hover:bg-green-200 px-2 py-1 rounded text-xs font-medium">✓ Approve</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="px-5 py-3"><input type="checkbox" class="rounded" /></td>
+                  <td class="px-5 py-3 font-mono text-brand-700 font-semibold">#LB-00054</td>
+                  <td class="px-5 py-3"><div class="font-medium">Emeka Nwachukwu</div><div class="text-xs text-gray-400">Onitsha</div></td>
+                  <td class="px-5 py-3">UPC + EAN</td>
+                  <td class="px-5 py-3">200</td>
+                  <td class="px-5 py-3 font-semibold">₦105,000</td>
+                  <td class="px-5 py-3">Paystack</td>
+                  <td class="px-5 py-3"><span class="badge-green">Completed</span></td>
+                  <td class="px-5 py-3 text-gray-400">Jun 15</td>
+                  <td class="px-5 py-3 text-center"><button class="text-brand-600 text-xs hover:underline">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination -->
+          <div class="px-6 py-4 border-t flex items-center justify-between text-sm text-gray-500">
+            <span>Showing 1–5 of 58 orders</span>
+            <div class="flex gap-1">
+              <button class="px-3 py-1 border rounded hover:bg-gray-50">‹</button>
+              <button class="px-3 py-1 border rounded bg-brand-600 text-white">1</button>
+              <button class="px-3 py-1 border rounded hover:bg-gray-50">2</button>
+              <button class="px-3 py-1 border rounded hover:bg-gray-50">3</button>
+              <button class="px-3 py-1 border rounded hover:bg-gray-50">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ PENDING ORDERS ══════ -->
+      <section id="section-pending" class="hidden space-y-4">
+        <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 flex gap-3">
+          <span class="text-2xl">⏳</span>
+          <div>
+            <div class="font-semibold text-yellow-800">3 orders awaiting action</div>
+            <div class="text-sm text-gray-600">These orders have been paid but need your verification before barcodes are released.</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="px-6 py-5 border-b">
+            <h2 class="font-bold text-brand-900 text-lg">Pending Orders</h2>
+          </div>
+          <div class="divide-y divide-gray-100">
+            <!-- Pending card 1 -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-1">
+                  <span class="font-mono font-bold text-brand-700">#LB-00058</span>
+                  <span class="badge-yellow">Pending</span>
+                </div>
+                <div class="text-sm font-medium">Chidi Nwosu · Lagos</div>
+                <div class="text-xs text-gray-500 mt-0.5">1,000 barcodes · ₦210,000 · Paid via Paystack · Jun 18, 2025</div>
+                <div class="mt-2 bg-gray-50 rounded-lg px-3 py-2 text-xs text-gray-600 font-mono">
+                  Paystack Ref: <span class="text-brand-700">PAY-2025-06-18-XKZQ9</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="approveOrder(this)" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">✓ Approve & Send</button>
+                <button class="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-xl text-sm font-semibold transition">✗ Reject</button>
+              </div>
+            </div>
+            <!-- Pending card 2 -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-1">
+                  <span class="font-mono font-bold text-brand-700">#LB-00055</span>
+                  <span class="badge-blue">Processing</span>
+                </div>
+                <div class="text-sm font-medium">Halima Bello · Kano</div>
+                <div class="text-xs text-gray-500 mt-0.5">500 barcodes · ₦187,500 · Paid via Bank Transfer · Jun 16, 2025</div>
+                <div class="mt-2 bg-gray-50 rounded-lg px-3 py-2 text-xs text-gray-600 font-mono">
+                  Transfer Ref: <span class="text-brand-700">GTB/2025/0616/8842</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="approveOrder(this)" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">✓ Approve & Send</button>
+                <button class="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-xl text-sm font-semibold transition">✗ Reject</button>
+              </div>
+            </div>
+            <!-- Pending card 3 -->
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-1">
+                  <span class="font-mono font-bold text-brand-700">#LB-00053</span>
+                  <span class="badge-yellow">Pending</span>
+                </div>
+                <div class="text-sm font-medium">Taiwo Adeyemi · Ibadan</div>
+                <div class="text-xs text-gray-500 mt-0.5">25 barcodes · ₦37,500 · Paid via Paystack · Jun 15, 2025</div>
+                <div class="mt-2 bg-gray-50 rounded-lg px-3 py-2 text-xs text-gray-600 font-mono">
+                  Paystack Ref: <span class="text-brand-700">PAY-2025-06-15-MNVB2</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="approveOrder(this)" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">✓ Approve & Send</button>
+                <button class="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-xl text-sm font-semibold transition">✗ Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ BARCODE POOL ══════ -->
+      <section id="section-barcode-pool" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="stat-card text-center">
+            <div class="text-3xl font-extrabold text-brand-800">1,500,000</div>
+            <div class="text-sm text-gray-500 mt-1">Total Pool Size</div>
+          </div>
+          <div class="stat-card text-center">
+            <div class="text-3xl font-extrabold text-green-700">519,320</div>
+            <div class="text-sm text-gray-500 mt-1">Barcodes Issued</div>
+          </div>
+          <div class="stat-card text-center">
+            <div class="text-3xl font-extrabold text-brand-600">980,680</div>
+            <div class="text-sm text-gray-500 mt-1">Available in Pool</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-brand-900 text-lg">Barcode Ranges</h2>
+            <button class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">+ Add Range</button>
+          </div>
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+              <tr>
+                <th class="px-5 py-3 text-left">Range Start</th>
+                <th class="px-5 py-3 text-left">Range End</th>
+                <th class="px-5 py-3 text-left">Type</th>
+                <th class="px-5 py-3 text-left">Total</th>
+                <th class="px-5 py-3 text-left">Used</th>
+                <th class="px-5 py-3 text-left">Available</th>
+                <th class="px-5 py-3 text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3 font-mono text-xs">8947520 00001</td>
+                <td class="px-5 py-3 font-mono text-xs">8947520 99999</td>
+                <td class="px-5 py-3">EAN-13 / UPC</td>
+                <td class="px-5 py-3">99,999</td>
+                <td class="px-5 py-3 text-orange-600 font-medium">99,999</td>
+                <td class="px-5 py-3">0</td>
+                <td class="px-5 py-3"><span class="badge-red">Exhausted</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3 font-mono text-xs">8947521 00001</td>
+                <td class="px-5 py-3 font-mono text-xs">8947521 99999</td>
+                <td class="px-5 py-3">EAN-13 / UPC</td>
+                <td class="px-5 py-3">99,999</td>
+                <td class="px-5 py-3 text-orange-600 font-medium">99,999</td>
+                <td class="px-5 py-3">0</td>
+                <td class="px-5 py-3"><span class="badge-red">Exhausted</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 bg-green-50">
+                <td class="px-5 py-3 font-mono text-xs">8947522 00001</td>
+                <td class="px-5 py-3 font-mono text-xs">8947527 99999</td>
+                <td class="px-5 py-3">EAN-13 / UPC</td>
+                <td class="px-5 py-3">599,999</td>
+                <td class="px-5 py-3">319,320</td>
+                <td class="px-5 py-3 text-green-700 font-bold">280,679</td>
+                <td class="px-5 py-3"><span class="badge-green">Active</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3 font-mono text-xs">8947530 00001</td>
+                <td class="px-5 py-3 font-mono text-xs">8947537 00000</td>
+                <td class="px-5 py-3">EAN-13 / UPC</td>
+                <td class="px-5 py-3">700,000</td>
+                <td class="px-5 py-3">0</td>
+                <td class="px-5 py-3 text-brand-700 font-bold">700,001</td>
+                <td class="px-5 py-3"><span class="badge-blue">Reserved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ══════ ASSIGN BARCODES ══════ -->
+      <section id="section-assign" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <h2 class="font-bold text-brand-900 text-lg mb-1">Assign Barcodes to Order</h2>
+          <p class="text-sm text-gray-500 mb-6">Manually assign barcode numbers to a completed order.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Order ID</label>
+              <input type="text" placeholder="#LB-00058" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Customer Email</label>
+              <input type="email" placeholder="customer@example.com" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Quantity to Assign</label>
+              <input type="number" placeholder="1000" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Barcode Type</label>
+              <select class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+                <option>EAN-13 + UPC-A (Both)</option>
+                <option>EAN-13 only</option>
+                <option>UPC-A only</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-gray-600 mb-1">Barcode Pool / Range</label>
+              <select class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+                <option>Auto-assign from active pool</option>
+                <option>8947522 00001 – 8947527 99999 (Active, 280,679 left)</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3">
+            <button class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition">Assign & Generate Files</button>
+            <button class="border border-gray-300 text-gray-600 px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-50 transition">Preview Assignment</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ CUSTOMERS ══════ -->
+      <section id="section-customers" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="px-6 py-5 border-b flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-bold text-brand-900 text-lg">All Customers <span class="text-gray-400 font-normal text-sm">(2,418)</span></h2>
+            <div class="flex gap-2 flex-wrap">
+              <input type="text" placeholder="Search name / email..." class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 w-60" />
+              <button class="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-brand-700 transition">Export</button>
+            </div>
+          </div>
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+              <tr>
+                <th class="px-5 py-3 text-left">Customer</th>
+                <th class="px-5 py-3 text-left">Phone</th>
+                <th class="px-5 py-3 text-left">Location</th>
+                <th class="px-5 py-3 text-left">Orders</th>
+                <th class="px-5 py-3 text-left">Total Spent</th>
+                <th class="px-5 py-3 text-left">Barcodes</th>
+                <th class="px-5 py-3 text-left">Joined</th>
+                <th class="px-5 py-3 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3"><div class="font-medium">Adunola Okonkwo</div><div class="text-xs text-gray-400">adunola@example.com</div></td>
+                <td class="px-5 py-3 text-gray-500">+234 801 234 5678</td>
+                <td class="px-5 py-3">Lagos</td>
+                <td class="px-5 py-3">4</td>
+                <td class="px-5 py-3 font-semibold">₦317,500</td>
+                <td class="px-5 py-3">1,125</td>
+                <td class="px-5 py-3 text-gray-400">Jan 2025</td>
+                <td class="px-5 py-3 text-center"><button class="text-brand-600 text-xs hover:underline">View</button></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3"><div class="font-medium">Chidi Nwosu</div><div class="text-xs text-gray-400">chidi@example.com</div></td>
+                <td class="px-5 py-3 text-gray-500">+234 802 345 6789</td>
+                <td class="px-5 py-3">Lagos</td>
+                <td class="px-5 py-3">1</td>
+                <td class="px-5 py-3 font-semibold">₦210,000</td>
+                <td class="px-5 py-3">—</td>
+                <td class="px-5 py-3 text-gray-400">Jun 2025</td>
+                <td class="px-5 py-3 text-center"><button class="text-brand-600 text-xs hover:underline">View</button></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3"><div class="font-medium">Ngozi Eze</div><div class="text-xs text-gray-400">ngozi@example.com</div></td>
+                <td class="px-5 py-3 text-gray-500">+234 803 456 7890</td>
+                <td class="px-5 py-3">Enugu</td>
+                <td class="px-5 py-3">2</td>
+                <td class="px-5 py-3 font-semibold">₦82,500</td>
+                <td class="px-5 py-3">80</td>
+                <td class="px-5 py-3 text-gray-400">Mar 2025</td>
+                <td class="px-5 py-3 text-center"><button class="text-brand-600 text-xs hover:underline">View</button></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3"><div class="font-medium">Halima Bello</div><div class="text-xs text-gray-400">halima@example.com</div></td>
+                <td class="px-5 py-3 text-gray-500">+234 804 567 8901</td>
+                <td class="px-5 py-3">Kano</td>
+                <td class="px-5 py-3">1</td>
+                <td class="px-5 py-3 font-semibold">₦187,500</td>
+                <td class="px-5 py-3">—</td>
+                <td class="px-5 py-3 text-gray-400">Jun 2025</td>
+                <td class="px-5 py-3 text-center"><button class="text-brand-600 text-xs hover:underline">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="px-6 py-4 border-t flex items-center justify-between text-sm text-gray-500">
+            <span>Showing 1–4 of 2,418 customers</span>
+            <div class="flex gap-1">
+              <button class="px-3 py-1 border rounded hover:bg-gray-50">‹</button>
+              <button class="px-3 py-1 border rounded bg-brand-600 text-white">1</button>
+              <button class="px-3 py-1 border rounded hover:bg-gray-50">2</button>
+              <button class="px-3 py-1 border rounded hover:bg-gray-50">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ PRICING ══════ -->
+      <section id="section-pricing" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="font-bold text-brand-900 text-lg">Manage Pricing</h2>
+              <p class="text-sm text-gray-500">Edit pricing tiers. Changes go live immediately on the homepage.</p>
+            </div>
+            <button class="bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition">Save All Changes</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                <tr>
+                  <th class="px-5 py-3 text-left">Quantity</th>
+                  <th class="px-5 py-3 text-left">Price per Barcode (₦)</th>
+                  <th class="px-5 py-3 text-left">Total Price (₦)</th>
+                  <th class="px-5 py-3 text-left">Active</th>
+                  <th class="px-5 py-3 text-left">Highlight</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr><td class="px-5 py-2">1</td><td class="px-5 py-2"><input type="number" value="7500" class="border border-gray-300 rounded px-2 py-1 w-28 text-sm" /></td><td class="px-5 py-2 text-gray-400">₦7,500</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" /></td></tr>
+                <tr><td class="px-5 py-2">5</td><td class="px-5 py-2"><input type="number" value="3000" class="border border-gray-300 rounded px-2 py-1 w-28 text-sm" /></td><td class="px-5 py-2 text-gray-400">₦15,000</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" /></td></tr>
+                <tr><td class="px-5 py-2">10</td><td class="px-5 py-2"><input type="number" value="2250" class="border border-gray-300 rounded px-2 py-1 w-28 text-sm" /></td><td class="px-5 py-2 text-gray-400">₦22,500</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" /></td></tr>
+                <tr><td class="px-5 py-2">25</td><td class="px-5 py-2"><input type="number" value="1500" class="border border-gray-300 rounded px-2 py-1 w-28 text-sm" /></td><td class="px-5 py-2 text-gray-400">₦37,500</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" /></td></tr>
+                <tr><td class="px-5 py-2">100</td><td class="px-5 py-2"><input type="number" value="675" class="border border-gray-300 rounded px-2 py-1 w-28 text-sm" /></td><td class="px-5 py-2 text-gray-400">₦67,500</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" /></td></tr>
+                <tr class="bg-yellow-50"><td class="px-5 py-2 font-bold">1,000</td><td class="px-5 py-2"><input type="number" value="210" class="border border-yellow-300 rounded px-2 py-1 w-28 text-sm bg-yellow-50" /></td><td class="px-5 py-2 text-gray-400">₦210,000</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" checked class="accent-yellow-500" /></td></tr>
+                <tr><td class="px-5 py-2">10,000</td><td class="px-5 py-2"><input type="number" value="89" class="border border-gray-300 rounded px-2 py-1 w-28 text-sm" /></td><td class="px-5 py-2 text-gray-400">₦892,500</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" /></td></tr>
+                <tr><td class="px-5 py-2">100,000</td><td class="px-5 py-2"><input type="number" value="15" class="border border-gray-300 rounded px-2 py-1 w-28 text-sm" /></td><td class="px-5 py-2 text-gray-400">₦1,500,000</td><td class="px-5 py-2"><input type="checkbox" checked /></td><td class="px-5 py-2"><input type="checkbox" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ MESSAGES ══════ -->
+      <section id="section-messages" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="px-6 py-5 border-b flex items-center justify-between">
+            <h2 class="font-bold text-brand-900 text-lg">Support Messages <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full ml-2">5 unread</span></h2>
+            <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+              <option>All Messages</option>
+              <option>Unread</option>
+              <option>Resolved</option>
+            </select>
+          </div>
+          <div class="divide-y divide-gray-100">
+            <div class="p-5 hover:bg-gray-50 cursor-pointer bg-blue-50 border-l-4 border-brand-500">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex gap-3">
+                  <div class="w-10 h-10 bg-brand-100 rounded-full flex items-center justify-center font-bold text-brand-700 flex-shrink-0">AO</div>
+                  <div>
+                    <div class="font-semibold text-sm">Adunola Okonkwo</div>
+                    <div class="text-xs text-gray-500 mb-1">Download issue · #LB-00041</div>
+                    <div class="text-sm text-gray-700">Hello, I'm trying to download my EPS files but the link keeps showing an error. Please help...</div>
+                  </div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <div class="text-xs text-gray-400">Jun 18, 10:24am</div>
+                  <span class="badge-blue mt-1 inline-block">Unread</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 hover:bg-gray-50 cursor-pointer bg-blue-50 border-l-4 border-brand-500">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex gap-3">
+                  <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center font-bold text-green-700 flex-shrink-0">EN</div>
+                  <div>
+                    <div class="font-semibold text-sm">Emeka Nwachukwu</div>
+                    <div class="text-xs text-gray-500 mb-1">Barcode not accepted · #LB-00054</div>
+                    <div class="text-sm text-gray-700">Shoprite Ikeja rejected my barcode saying it's already registered. What should I do?</div>
+                  </div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <div class="text-xs text-gray-400">Jun 17, 3:15pm</div>
+                  <span class="badge-blue mt-1 inline-block">Unread</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex gap-3">
+                  <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center font-bold text-purple-700 flex-shrink-0">HB</div>
+                  <div>
+                    <div class="font-semibold text-sm">Halima Bello</div>
+                    <div class="text-xs text-gray-500 mb-1">Payment query · #LB-00055</div>
+                    <div class="text-sm text-gray-700">I transferred the money yesterday. When will my order be approved?</div>
+                  </div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <div class="text-xs text-gray-400">Jun 16, 11:50am</div>
+                  <span class="badge-green mt-1 inline-block">Read</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ SETTINGS ══════ -->
+      <section id="section-settings" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <h2 class="font-bold text-brand-900 text-lg mb-6">Site Settings</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Site Name</label>
+              <input type="text" value="LagosBarcodes" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Support Email</label>
+              <input type="email" value="support@lagosbarcodes.com.ng" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Phone Number</label>
+              <input type="tel" value="+234 800 000 0000" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Office Address</label>
+              <input type="text" value="Victoria Island, Lagos, Nigeria" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-gray-600 mb-1">Paystack Public Key</label>
+              <input type="text" value="pk_live_xxxxxxxxxxxxxxxxxxxx" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-400" />
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-3">
+              <label class="text-xs font-medium text-gray-600">Free first barcode promo</label>
+              <div class="relative inline-flex h-6 w-11 items-center rounded-full bg-brand-600 cursor-pointer">
+                <span class="inline-block h-4 w-4 transform translate-x-6 rounded-full bg-white shadow transition"></span>
+              </div>
+              <span class="text-xs text-green-600 font-medium">Enabled</span>
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-3">
+              <label class="text-xs font-medium text-gray-600">Manual order approval required</label>
+              <div class="relative inline-flex h-6 w-11 items-center rounded-full bg-brand-600 cursor-pointer">
+                <span class="inline-block h-4 w-4 transform translate-x-6 rounded-full bg-white shadow transition"></span>
+              </div>
+              <span class="text-xs text-green-600 font-medium">Enabled</span>
+            </div>
+          </div>
+          <div class="mt-6 flex gap-3">
+            <button class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition">Save Settings</button>
+            <button class="border border-gray-300 text-gray-600 px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-50 transition">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const sections = ['dashboard','orders','pending','barcode-pool','assign','customers','pricing','messages','settings'];
+  const titles = {
+    dashboard: 'Dashboard Overview',
+    orders: 'All Orders',
+    pending: 'Pending Orders',
+    'barcode-pool': 'Barcode Pool',
+    assign: 'Assign Barcodes',
+    customers: 'Customers',
+    pricing: 'Manage Pricing',
+    messages: 'Support Messages',
+    settings: 'Site Settings',
+  };
+
+  function showSection(name) {
+    sections.forEach(s => {
+      document.getElementById('section-' + s).classList.add('hidden');
+      const nav = document.getElementById('nav-' + s);
+      if (nav) nav.classList.remove('active');
+    });
+    document.getElementById('section-' + name).classList.remove('hidden');
+    const nav = document.getElementById('nav-' + name);
+    if (nav) nav.classList.add('active');
+    document.getElementById('pageTitle').textContent = titles[name];
+  }
+
+  function approveOrder(btn) {
+    const card = btn.closest('.p-5');
+    card.style.opacity = '0.5';
+    btn.textContent = '✓ Approved!';
+    btn.disabled = true;
+    btn.classList.remove('bg-green-500','hover:bg-green-600');
+    btn.classList.add('bg-gray-400');
+    setTimeout(() => { card.style.display = 'none'; }, 800);
+  }
+</script>
+</body>
+</html>
